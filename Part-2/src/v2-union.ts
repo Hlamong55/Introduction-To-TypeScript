@@ -2,7 +2,7 @@
 
 type Status = "Pending"
 const status : Status ="Pending"
-console.log(status);
+// console.log(status);
 
 
 
@@ -11,7 +11,7 @@ console.log(status);
 type Identity = string | number
 const id : Identity = "HMS"
 const id2 : Identity = 520 
-console.log(id, id2);
+// console.log(id, id2);
 
 
 
@@ -20,7 +20,7 @@ console.log(id, id2);
 type Role = "user" | "manager" | "admin"
 const userRole : Role = "admin"
 const userRole2 : Role = "manager"
-console.log(userRole, userRole2);
+// console.log(userRole, userRole2);
 
 
 
@@ -32,4 +32,4 @@ type Member = { id: number, role: "member", plans: string[] }
 type User = Admin | Member
 const user : User = { id: 123, role: "member", plans: ["ABC", "DEF", "GHF"] }
 
-console.log(user);
+// console.log(user);
