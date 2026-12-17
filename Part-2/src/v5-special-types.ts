@@ -24,5 +24,34 @@ interface User {
 }
 
 type LoggedInUser = User | null;
-
 const currentUser: LoggedInUser =  null;
+
+
+
+
+
+// 4. Unit types: Void, Undefined
+const greet = () => {
+    console.log("Hello World");
+}
+greet();
+
+
+
+const anotherGreet = (): undefined => {
+    console.log("Hello World");
+    return undefined;
+}
+const greetings = anotherGreet();
+console.log(greetings);
+
+
+
+
+
+// 5. Bottom types
+const getError = (msg: string): never => {
+    throw new Error(msg);
+}
+
+const x: string = getError("You are wrong");
