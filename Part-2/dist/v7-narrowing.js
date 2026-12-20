@@ -18,7 +18,7 @@ const loggedUser = {
     }
 };
 const showInfo = (user) => {
-    if (user) {
+    if (user && user.address) {
         console.log(user.address.area);
         return;
     }

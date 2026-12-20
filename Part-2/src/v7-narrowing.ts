@@ -23,7 +23,7 @@ const print = (value: string | number) => {
 //  Truthiness
 type User = {
     name: string;
-    address: {
+    address?: {
         house: number;
         area: string;
     }
@@ -38,7 +38,7 @@ const loggedUser: User = {
 };
 
 const showInfo = (user: User) => {
-    if (user) {
+    if (user && user.address) {
         console.log(user.address.area);
 
         return;
