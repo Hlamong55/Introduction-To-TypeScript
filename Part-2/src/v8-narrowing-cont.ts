@@ -1,4 +1,4 @@
-// some caveat of Type Guard
+//** some caveat of Type Guard
 
 const printAll = (x: string | string[] | null) => {
     if (x && typeof x === "object") {
@@ -16,13 +16,12 @@ const printAll = (x: string | string[] | null) => {
 
 
 
-// Equality
+//** Equality
 const compare = (x: number | string, y: number | boolean) => {
     if (x === y) {
         console.log(x, y);
     }
 };
-
 
 const checks = (x: string | string[] | null) => {
     if (x !== null) {
@@ -38,12 +37,12 @@ const checks = (x: string | string[] | null) => {
     }
     console.log("");
 }
-checks("abcde");
+// checks("abcde");
 
 
 
 
-// "in" operator
+//** "in" operator
 type Bird = { fly: () => void };
 type Fish = { swim: () => void };
 
@@ -53,4 +52,50 @@ const move = (animal: Bird | Fish) => {
         return;
     }
     animal.swim();
+};
+
+
+
+
+//** "instanceof" check 
+const date = new Date();
+const err = new Error("Something went wrong!");
+
+// console.log(date instanceof Date);
+// console.log(err instanceof Error);
+
+const showDate = (x: Date | string) => {
+    if (x instanceof Date) {
+        console.log(x.toISOString());
+        return;
+    }
+
+    const date2 = new Date(x);
+    console.log(date2.toISOString());
+};
+
+// showDate(new Date("12-12-2001"));
+showDate("12-12-2001");
+
+
+
+
+//** Discriminated union
+
+interface Circle {
+  kind: "circle";
+  radius: number;
 }
+
+interface Square {
+  kind: "square";
+  sideLength: number;
+}
+
+const getArea = (shape: Circle | Square) => {
+    if (shape.kind === "circle") {
+        console.log(shape.radius);
+    } else {
+        console.log(shape.sideLength);
+    }
+};
