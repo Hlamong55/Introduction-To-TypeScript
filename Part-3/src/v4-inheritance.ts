@@ -60,7 +60,7 @@ class Manager extends Employee {
     //     return `${this.name} earns ${this._baseSalary} people`;
     // }
 
-    // => Parent property (_baseSalary) can be accessible if constructor (_baseSalary) would become "Protected" instead of "Private"
+    // => Parent property (_baseSalary) can be accessible in Child if constructor (_baseSalary) would become "Protected" instead of "Private"
 }
 
 
