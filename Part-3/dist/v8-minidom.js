@@ -13,7 +13,7 @@ class Input extends UIElement {
         this.placeholder = placeholder;
     }
     render() {
-        return `<input id="${this.id}", type="${this.type}", name="${this.id}", placeholder="${this.placeholder}" />`;
+        return `<input id="${this.id}" type="${this.type}" name="${this.id}" placeholder="${this.placeholder}" />`;
     }
 }
 class Button extends UIElement {
@@ -23,7 +23,7 @@ class Button extends UIElement {
         this.label = label;
     }
     render() {
-        return `<button id="${this.id}"> ${this.label} <button/>`;
+        return `<button id="${this.id}">${this.label}</button>`;
     }
 }
 class Form extends UIElement {
@@ -33,7 +33,10 @@ class Form extends UIElement {
     }
     render() {
         const childrenHTML = this.children.map((child) => child.render()).join("\n ");
-        return `<form id="${this.id}">\n ${childrenHTML} \n</form>`;
+        return `<form id="${this.id}" 
+        style="border: 1px solid; padding: 10px; display: flex; flex-direction: column; max-width: 350px; border-radius: 10px; gap:8px">
+        \n ${childrenHTML} \n
+        </form>`;
     }
 }
 const formElement = new Form("Login-form");
@@ -44,7 +47,11 @@ formElement.appendChild(emailInput);
 formElement.appendChild(passInput);
 formElement.appendChild(submitBtn);
 console.log(formElement.render());
-export {};
 // console.log(emailInput.render());
 // console.log(passInput.render());
 // console.log(submitBtn.render());
+const rootElement = document.getElementById("root");
+if (rootElement) {
+    rootElement.innerHTML = formElement.render();
+}
+export {};
