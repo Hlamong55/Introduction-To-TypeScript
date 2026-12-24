@@ -21,6 +21,7 @@ class Input extends UIElement {
 
 
 
+
 class Button extends UIElement {
     constructor(
         id: string, 
@@ -30,7 +31,25 @@ class Button extends UIElement {
     }
 
     render() {
-        return `<button id="${this.id}" > ${this.label} <button/>`
+        return `<button id="${this.id}"> ${this.label} <button/>`
+    }
+}
+
+
+
+
+class Form extends UIElement {
+    private children: UIElement[] = [];
+
+    appendChild(child: UIElement) {
+        this.children.push(child);
+    }
+
+    render() {
+        const childrenHTML = this.children.map((child) => child.render()).join("\n ") ;
+
+
+        return `<form id="${this.id}">\n ${childrenHTML} \n</form>` ;
     }
 }
 
@@ -38,11 +57,19 @@ class Button extends UIElement {
 
 
 
+const formElement = new Form("Login-form");
 const emailInput = new Input("email", "email", "Ener your email");
 const passInput = new Input("pass", "password", "Ener your password");
 const submitBtn = new Button("Submit-Btn", "Submit");
 
 
-console.log(emailInput.render());
-console.log(passInput.render());
-console.log(submitBtn.render());
+
+formElement.appendChild(emailInput);
+formElement.appendChild(passInput);
+formElement.appendChild(submitBtn);
+
+
+console.log(formElement.render());
+// console.log(emailInput.render());
+// console.log(passInput.render());
+// console.log(submitBtn.render());
