@@ -11,4 +11,13 @@ const preview = {
     name: "Iphone 15 Pro",
     description: "Apple Phone",
 };
+const office = {
+    id: 123,
+    name: "Bijoy",
+};
+const apiUrls = {
+    development: "http://localhost:3000",
+    staging: "https://staging.api.com",
+    production: "https://api.com",
+};
 export {};

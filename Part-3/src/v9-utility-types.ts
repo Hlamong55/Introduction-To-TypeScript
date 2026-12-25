@@ -45,3 +45,33 @@ const preview: ProductPreviw = {
     name: "Iphone 15 Pro",
     description: "Apple Phone",
 }
+
+
+
+
+// 4. Omit
+interface Employee {
+    id: number;
+    name: string;
+    salary: number;
+    nid: string;
+}
+
+type publicEmployee = Omit<Employee, "salary" | "nid">
+
+const office: publicEmployee = {
+    id: 123,
+    name: "Bijoy",
+}
+
+
+
+
+// 5. Record
+type Environment = "development" | "staging" | "production";
+
+const apiUrls: Record<Environment, string> = {
+    development: "http://localhost:3000",
+    staging: "https://staging.api.com",
+    production: "https://api.com",
+}
